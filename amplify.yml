@@ -1,0 +1,24 @@
+# Build de AWS Amplify Hosting (monorepo: el front está en web/).
+# El .wasm del núcleo en Rust viene ya compilado en el repo (ver CLAUDE.md);
+# `npm run build` ejecuta prebuild → check:wasm y falla si está desactualizado.
+version: 1
+applications:
+  - appRoot: web
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            # Next 16 necesita Node 20.9 o superior.
+            - nvm install 22
+            - nvm use 22
+            - npm ci
+        build:
+          commands:
+            - npm run build
+      artifacts:
+        baseDirectory: out
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - node_modules/**/*

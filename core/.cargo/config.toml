@@ -1,0 +1,7 @@
+# Los tests se compilan a WASI y se ejecutan en Node: así no se generan
+# ejecutables nativos (Smart App Control de Windows bloquea los binarios
+# compilados localmente sin firma).
+#
+#   cargo test --target wasm32-wasip1
+[target.wasm32-wasip1]
+runner = "node ../scripts/wasi-run.mjs"

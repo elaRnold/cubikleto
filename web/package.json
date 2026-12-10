@@ -1,0 +1,34 @@
+{
+  "name": "cubikleto-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tokens": "node ../scripts/sync-tokens.mjs",
+    "wasm": "node ../scripts/build-wasm.mjs",
+    "check:wasm": "node ../scripts/check-wasm.mjs",
+    "predev": "npm run tokens && npm run wasm",
+    "dev": "next dev",
+    "dev:https": "npm run predev && next dev --experimental-https",
+    "prebuild": "npm run tokens && npm run wasm && npm run check:wasm",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "lucide-react": "^1.89.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2"
+  }
+}

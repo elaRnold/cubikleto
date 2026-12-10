@@ -1,0 +1,19 @@
+# Cabeceras HTTP del sitio en AWS Amplify (con `output: 'export'` no se
+# pueden definir en next.config.ts).
+applications:
+  - appRoot: web
+    customHeaders:
+      - pattern: '**'
+        headers:
+          # La cámara solo se usa desde esta misma página.
+          - key: Permissions-Policy
+            value: 'camera=(self), microphone=(), geolocation=()'
+          - key: X-Content-Type-Options
+            value: nosniff
+          - key: Referrer-Policy
+            value: strict-origin-when-cross-origin
+      # Tipo MIME correcto para que el navegador compile el .wasm en streaming.
+      - pattern: '**/*.wasm'
+        headers:
+          - key: Content-Type
+            value: application/wasm

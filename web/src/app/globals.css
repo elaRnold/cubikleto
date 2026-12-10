@@ -1,0 +1,310 @@
+@import '../styles/tokens.css';
+
+/* Base ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--line) var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(120% 80% at 30% 0%, color-mix(in srgb, var(--surface-2) 45%, transparent), transparent 60%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--accent-2);
+}
+
+/* Trama de líneas de barrido casi invisible sobre toda la pantalla. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    color-mix(in srgb, var(--ink) 2.5%, transparent) 2px 3px
+  );
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Piezas de texto del sistema ------------------------------------------- */
+
+.panel-title {
+  color: var(--accent-2);
+  text-transform: uppercase;
+}
+
+.status-line {
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.text-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 150ms ease-out;
+}
+
+.text-link:hover {
+  color: var(--ink);
+}
+
+/* Botones ---------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-block-size: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ink-muted) 60%, var(--line));
+  background: color-mix(in srgb, var(--surface-2) 70%, var(--surface));
+}
+
+.btn svg {
+  flex: none;
+}
+
+/* Acción principal de la pantalla: magenta con doble anillo y halo. */
+.btn-primary {
+  min-block-size: 52px;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-glow-accent);
+  text-transform: uppercase;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+}
+
+.btn-primary:active:not(:disabled) {
+  translate: 0 1px;
+}
+
+.btn-primary:disabled {
+  background: var(--surface-2);
+  color: var(--ink-muted);
+  box-shadow: none;
+}
+
+/* Secundario cian: borde y texto accent-2. */
+.btn-cyan {
+  min-block-size: 48px;
+  background: transparent;
+  border: 1.5px solid var(--accent-2);
+  color: var(--accent-2);
+  text-transform: uppercase;
+}
+
+.btn-cyan:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-2) 10%, transparent);
+  border-color: var(--accent-2);
+}
+
+.icon-btn {
+  inline-size: 44px;
+  block-size: 44px;
+  min-block-size: 0;
+  padding: 0;
+}
+
+.icon-btn.is-play {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: var(--on-accent-2);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.icon-btn.is-play:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-2) 85%, var(--ink));
+}
+
+.btn:disabled:not(.btn-primary) {
+  opacity: 0.45;
+}
+
+/* Barra de progreso nativa con el estilo del sistema. */
+.progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  inline-size: 100%;
+  block-size: 4px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 999px;
+  transition: inline-size 0.2s ease-out;
+}
+
+.progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+/* Estructura general ------------------------------------------------------ */
+
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-block-size: 100dvh;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  min-block-size: 0;
+}
+
+.side-panel {
+  --panel-pad-block: var(--space-8);
+  /* Color de fondo del panel ya mezclado, para elementos fijos dentro de él. */
+  --panel-bg: color-mix(in srgb, var(--surface) 70%, var(--bg));
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  border-inline-start: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  padding: var(--panel-pad-block) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-inline-size: 0;
+}
+
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Escritorio: la app ocupa exactamente la ventana. El escenario se adapta a
+   la altura disponible y el panel lateral tiene su propio scroll, así los
+   controles principales siempre están a la vista (p. ej. 1280×720 al 150 %). */
+@media (min-width: 961px) {
+  .app {
+    block-size: 100dvh;
+    min-block-size: 560px;
+  }
+
+  .workspace {
+    overflow: hidden;
+  }
+
+  .side-panel {
+    position: relative;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+}
+
+@media (min-width: 961px) and (max-height: 760px) {
+  .side-panel {
+    --panel-pad-block: var(--space-6);
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 960px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side-panel {
+    border-inline-start: 0;
+    border-block-start: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+    padding: var(--space-6) var(--space-4) var(--space-12);
+  }
+}

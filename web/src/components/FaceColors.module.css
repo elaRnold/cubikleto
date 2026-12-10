@@ -1,0 +1,54 @@
+/* Tarjetas de color por cara (compartidas por Resolver y Escanear). */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.faceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+}
+
+.faceCard {
+  /* Ancla el input de color oculto: si no, escapa del scroll del panel. */
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 150ms ease-out;
+}
+
+.faceCard:hover {
+  border-color: color-mix(in srgb, var(--ink-muted) 60%, var(--line));
+}
+
+.faceCard:has(:focus-visible) {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+.swatch {
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: var(--radius-sticker);
+  flex: none;
+}
+
+.faceName {
+  flex: 1;
+}
+
+.faceLetter {
+  font-size: 13px;
+}

@@ -1,0 +1,19 @@
+# Rust
+core/target/
+
+# Next.js
+web/node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+web/*.tsbuildinfo
+web/certificates/
+
+# Artefactos generados por los scripts (se regeneran en predev/prebuild).
+# El .wasm NO se ignora: se sube al repo (ver CLAUDE.md y scripts/check-wasm.mjs).
+web/src/styles/tokens.css
+web/src/design/tokens.ts
+
+# Varios
+.DS_Store
+*.log

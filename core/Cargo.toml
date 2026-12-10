@@ -1,0 +1,24 @@
+[package]
+name = "cubikleto-core"
+version = "0.1.0"
+edition = "2024"
+description = "Lógica de Cubikleto: modelo del cubo, detección de colores y solvers 3×3 / 4×4."
+license = "MIT"
+publish = false
+
+# Sin dependencias a propósito: el crate se compila directo a WebAssembly y
+# no necesita ejecutar scripts de build ni macros en la máquina anfitriona.
+# La interfaz con JavaScript es una ABI en C mínima (ver `src/ffi.rs`).
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+# Los tests generan tablas grandes: compilarlos optimizados los hace mucho más rápidos.
+[profile.test]
+opt-level = 3
